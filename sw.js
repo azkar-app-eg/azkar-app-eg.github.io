@@ -1,9 +1,11 @@
-const CACHE_NAME = "azkar-offline-v2";
+const CACHE_NAME = "azkar-offline-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./favicon.png",
+  "./favicon-32.png",
+  "./favicon-48.png",
+  "./azkar-logo.png",
   "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png"

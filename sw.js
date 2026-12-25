@@ -1,4 +1,4 @@
-const CACHE_NAME = "azkar-offline-v4";
+const CACHE_NAME = "azkar-offline-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,16 +15,16 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
-      .catch(() => {})
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys.filter((key) => key.startsWith("azkar-offline-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
     ).then(() => self.clients.claim())
   );
@@ -38,7 +38,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin || url.href.includes("mihrab-api")) return;
 
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: request.mode === "navigate" ? "no-cache" : "default" })
       .then((response) => {
         if (response && response.ok && response.type === "basic") {
           const copy = response.clone();

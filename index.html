@@ -164,6 +164,88 @@ body.dark .search-match{background:#854d0e;color:#fff7ed}
  #azkarTools button{flex:1;min-width:0}
 }
 
+
+/* تحسين تناسق الخطوط لجميع الشاشات - مع الحفاظ على تخطيط الموقع */
+html{
+  font-size:16px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  font-family:'Tajawal',Tahoma,sans-serif;
+  font-size:1rem;
+  line-height:1.75;
+  overflow-wrap:break-word;
+}
+header h1{
+  font-family:'Amiri',serif;
+  font-size:clamp(23px,3vw,32px);
+  line-height:1.8;
+}
+.top-ayah{
+  font-family:'Amiri',serif;
+  font-size:clamp(19px,2.5vw,26px);
+  line-height:1.9;
+}
+#sectionTitle{
+  font-size:clamp(20px,2.5vw,26px);
+  line-height:1.6;
+}
+.card{
+  width:100%;
+  padding:clamp(16px,2.5vw,24px);
+}
+.card p{
+  font-family:'Amiri',serif;
+  font-size:var(--zekr-size)!important;
+  font-weight:400;
+  line-height:2.15;
+  text-align:center;
+  overflow-wrap:break-word;
+  white-space:pre-line;
+  margin:16px 0 20px;
+}
+.card-name{
+  font-size:clamp(14px,1.6vw,17px);
+  line-height:1.7;
+}
+.counter{
+  font-size:clamp(14px,1.6vw,17px);
+  line-height:1.6;
+}
+.tabs button{
+  font-family:'Tajawal',sans-serif;
+  font-size:clamp(13px,1.5vw,16px);
+  line-height:1.6;
+  padding:12px 8px;
+}
+.tasbeeh-selected{
+  font-family:'Amiri',serif;
+  font-size:clamp(22px,3.2vw,34px);
+  line-height:2;
+  overflow-wrap:break-word;
+}
+.tasbeeh-long-text{
+  font-family:'Amiri',serif;
+  font-size:clamp(19px,2.5vw,26px);
+  line-height:2.1;
+}
+.prayer-title{font-size:clamp(17px,2vw,21px)}
+.prayer-item .name{font-size:clamp(12px,1.4vw,15px)}
+.prayer-item .time{font-size:clamp(15px,1.7vw,19px)}
+@media(max-width:768px){
+  .card p{line-height:2.05}
+}
+@media(max-width:480px){
+  .card{padding:16px 12px}
+  .card p{line-height:2;margin:14px 0 18px}
+  .tabs{gap:8px}
+  .tabs button{min-height:54px;padding:10px 5px}
+  .tasbeeh-card{padding:20px 12px}
+  .tasbeeh-selected{padding:14px 10px}
+  .prayer-item{min-width:0}
+}
+
 </style></head><body><div class="brand-bar">أذكار &nbsp; | &nbsp; <span dir="ltr">Azkar</span></div><header><button id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙</button><h1>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1><p class="top-ayah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p></header><main class="container"><section class="prayer-box"><div class="prayer-title">🕌 مواقيت الصلاة اليوم</div><div id="prayerDate" class="prayer-date"></div><div id="nextPrayer" class="next-prayer">جاري التحميل...</div><div id="prayerGrid" class="prayer-grid">جاري التحميل...</div><small>الزقازيق، الشرقية، مصر | مواقيت الهيئة المصرية العامة للمساحة عبر Mihrab Methods</small></section><div class="ayah-box" id="ayahBox"></div><nav class="tabs" aria-label="أقسام الأذكار"><button id="morningBtn" onclick="showAzkar('morning')">☀️ صباح</button><button id="eveningBtn" onclick="showAzkar('evening')">🌙 مساء</button><button id="sleepBtn" onclick="showAzkar('sleep')">😴 نوم</button><button id="wakeBtn" onclick="showAzkar('wake')">🌅 استيقاظ</button><button id="afterPrayerBtn" onclick="showAzkar('afterPrayer')">🕌 بعد الصلاة</button><button id="miscBtn" onclick="showAzkar('misc')">✨ متنوعة</button><button id="favoritesBtn" onclick="showAzkar('favorites')">⭐ المفضلة</button><button id="tasbeehBtn" onclick="showTasbeeh()">📿 المسبحة</button></nav><div id="azkarTools" class="tools"><label for="searchAzkar">بحث</label><input id="searchAzkar" type="search" placeholder="ابحث عن ذكر أو كلمة..."><button id="fontPlus" type="button" aria-label="تكبير الخط">A+</button><button id="fontReset" type="button" aria-label="إرجاع حجم الخط الأصلي" title="الحجم الأصلي">A</button><button id="fontMinus" type="button" aria-label="تصغير الخط">A−</button></div><section id="tasbeehPanel" hidden><div class="tasbeeh-title">📿 المسبحة الإلكترونية</div><div class="tools"><label for="tasbeehKind">نوع الذكر</label><select id="tasbeehKind"><option value="subhan">سبحان الله</option><option value="hamd">الحمد لله</option><option value="akbar">الله أكبر</option><option value="istighfar">أستغفر الله</option><option value="salat">الصلاة على النبي ﷺ</option><option value="salatibrahim">الصلاة على النبي ﷺ - الصلاة الإبراهيمية</option><option value="subhanhamd">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</option><option value="yunus">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</option><option value="hawqala">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ</option></select></div><div class="tasbeeh-goals"><button class="goal-btn" data-goal="33">33</button><button class="goal-btn" data-goal="100">100</button><button class="goal-btn" data-goal="0">مفتوح</button></div><div id="tasbeehSelected" class="tasbeeh-selected" aria-live="polite">سبحان الله</div><div id="tasbeehFrame" class="tasbeeh-card" role="button" tabindex="0" aria-label="زيادة عداد التسبيح"><div class="goal-status" id="tasbeehGoalStatus"></div><div id="tasbeehLongText" class="tasbeeh-long-text" hidden></div><div class="num" id="tasbeehNumber">0</div><div class="tap-hint">اضغط للتسبيح</div></div><div class="tasbeeh-actions"><button class="action-btn" id="resetTasbeeh">إعادة ضبط</button></div></section><h2 id="sectionTitle">أذكار الصباح</h2><div class="progress-wrap"><div id="progress"></div></div><div class="progress-label" id="progressLabel"></div><div id="azkar"></div></main><footer>صدقة جارية - نسألكم الدعاء 🤍</footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 'use strict';
 const z=(name,text,count=1,source='')=>({name,text,count,source});

@@ -98,13 +98,28 @@ async function cachedPrayer(date){try{const data=await fetchPrayer(date);put('az
 let prayerSerial=0;async function loadPrayerTimes(){const serial=++prayerSerial;updatePrayerDate();const date=egyptDateString();$('prayerGrid').textContent='جاري تحميل مواقيت الزقازيق...';try{const data=await cachedPrayer(date);if(serial!==prayerSerial)return;if(date!==egyptDateString()){loadPrayerTimes();return;}currentPrayerDate=date;prayerList=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']].map(([key,name])=>({key,name,time:displayPrayerTime(data.times[key].printed),instant:new Date(data.times[key].instant).getTime()}));$('prayerGrid').replaceChildren(...prayerList.map(p=>{const item=document.createElement('div');item.className='prayer-item';const n=document.createElement('div');n.className='name';n.textContent=p.name;const t=document.createElement('div');t.className='time';t.textContent=p.time;item.append(n,t);return item;}));tomorrowFajr=null;try{const next=await cachedPrayer(shiftDate(date,1));if(serial!==prayerSerial)return;tomorrowFajr=new Date(next.times.fajr.instant).getTime();}catch{}if(prayerTimer)clearInterval(prayerTimer);updateCountdown();prayerTimer=setInterval(updateCountdown,1000);}catch(e){console.error(e);$('prayerGrid').textContent='تعذر تحميل المواقيت. تحقق من الإنترنت.';$('nextPrayer').textContent='عداد الصلاة القادمة غير متاح حاليًا';}}
 function updateCountdown(){if(!currentPrayerDate)return;if(currentPrayerDate!==egyptDateString()){clearInterval(prayerTimer);prayerTimer=null;loadPrayerTimes();return;}const now=Date.now();const next=prayerList.filter(p=>p.key!=='sunrise').find(p=>p.instant>now);const target=next?.instant||(tomorrowFajr>now?tomorrowFajr:null),label=next?.name||'فجر الغد';if(!target){$('nextPrayer').textContent='جاري تحميل موعد فجر الغد...';return;}const diff=Math.max(0,Math.floor((target-now)/1000)),h=Math.floor(diff/3600),m=Math.floor(diff%3600/60),s=diff%60;$('nextPrayer').innerHTML=`باقي على <span>${label}</span> : ${h} س ${String(m).padStart(2,'0')} د ${String(s).padStart(2,'0')} ث`;document.querySelectorAll('.prayer-item').forEach((el,i)=>el.classList.toggle('upcoming',prayerList[i]===next));}
 updateTasbeehUI();showAzkar(currentType);loadPrayerTimes();if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  let azkarSwRegistration;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (window.__azkarSwReloaded) return;
     window.__azkarSwReloaded = true;
     window.location.reload();
   });
+  const checkAzkarUpdate = () => {
+    if (azkarSwRegistration && navigator.onLine) {
+      azkarSwRegistration.update().catch(() => {});
+    }
+  };
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-    .then((registration) => registration.update())
+    .then((registration) => {
+      azkarSwRegistration = registration;
+      checkAzkarUpdate();
+      window.addEventListener('focus', checkAzkarUpdate);
+      window.addEventListener('pageshow', checkAzkarUpdate);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkAzkarUpdate();
+      });
+      window.setInterval(checkAzkarUpdate, 60 * 60 * 1000);
+    })
     .catch(() => {});
 }
 </script></body></html>

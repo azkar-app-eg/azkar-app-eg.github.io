@@ -44,6 +44,31 @@ header h1{font-size:29px;line-height:1.8}
 @media(min-width:701px){
  .prayer-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+
+/* تحسين تصميم بطاقات الأذكار */
+.zekr-wrap{margin:18px 0}
+.card{padding:24px;border-radius:18px;border:1px solid var(--line);box-shadow:0 5px 18px #0000000d;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:not(.disabled-card):hover{border-color:var(--badge-border);box-shadow:0 8px 22px #00000012}
+.card-head{align-items:center;margin-bottom:10px}
+.number{min-width:38px;text-align:center;padding:6px 13px;background:var(--badge-bg);color:var(--badge-ink);border:1px solid var(--badge-border);font-size:15px}
+.repeat{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:6px 11px;font-size:13px}
+.card p{font-size:var(--zekr-size);line-height:2.25;margin:18px 4px 20px}
+.counter{display:inline-block;min-width:150px;background:var(--num-bg);border:1px solid var(--badge-border);border-radius:12px;padding:8px 16px;font-size:16px}
+.tap-hint{margin-top:10px;font-size:13px}
+.done{background:#16a34a12;border-radius:10px;padding:7px 12px}
+.card-actions-outside{margin-top:12px}
+.card-actions-row{gap:10px}
+.action-btn{min-height:40px;padding:9px 16px;transition:background .2s,border-color .2s,transform .2s}
+.action-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+@media(max-width:700px){
+ .zekr-wrap{margin:14px 0}
+ .card{padding:18px 15px;border-radius:15px}
+ .card p{line-height:2.15;margin:16px 2px 18px}
+ .repeat{font-size:12px;padding:5px 8px}
+ .counter{min-width:140px;font-size:15px}
+ .action-btn{padding:8px 12px}
+}
+
 </style></head><body><div class="brand-bar">أذكار &nbsp; | &nbsp; <span dir="ltr">Azkar</span></div><header><button id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙</button><h1>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1><p class="top-ayah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p></header><main class="container"><section class="prayer-box"><div class="prayer-title">🕌 مواقيت الصلاة اليوم</div><div id="prayerDate" class="prayer-date"></div><div id="nextPrayer" class="next-prayer">جاري التحميل...</div><div id="prayerGrid" class="prayer-grid">جاري التحميل...</div><small>الزقازيق، الشرقية، مصر | مواقيت الهيئة المصرية العامة للمساحة عبر Mihrab Methods</small></section><div class="ayah-box" id="ayahBox"></div><nav class="tabs" aria-label="أقسام الأذكار"><button id="morningBtn" onclick="showAzkar('morning')">☀️ صباح</button><button id="eveningBtn" onclick="showAzkar('evening')">🌙 مساء</button><button id="sleepBtn" onclick="showAzkar('sleep')">😴 نوم</button><button id="wakeBtn" onclick="showAzkar('wake')">🌅 استيقاظ</button><button id="afterPrayerBtn" onclick="showAzkar('afterPrayer')">🕌 بعد الصلاة</button><button id="miscBtn" onclick="showAzkar('misc')">✨ متنوعة</button><button id="favoritesBtn" onclick="showAzkar('favorites')">⭐ المفضلة</button><button id="tasbeehBtn" onclick="showTasbeeh()">📿 المسبحة</button></nav><div id="azkarTools" class="tools"><label for="searchAzkar">بحث</label><input id="searchAzkar" type="search" placeholder="ابحث عن ذكر أو كلمة..."><button id="fontMinus" type="button" aria-label="تصغير الخط">A−</button><button id="fontPlus" type="button" aria-label="تكبير الخط">A+</button></div><section id="tasbeehPanel" hidden><div class="tasbeeh-title">📿 المسبحة الإلكترونية</div><div class="tools"><label for="tasbeehKind">نوع الذكر</label><select id="tasbeehKind"><option value="subhan">سبحان الله</option><option value="hamd">الحمد لله</option><option value="akbar">الله أكبر</option><option value="istighfar">أستغفر الله</option><option value="salat">الصلاة على النبي ﷺ</option><option value="salatibrahim">الصلاة على النبي ﷺ - الصلاة الإبراهيمية</option><option value="subhanhamd">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</option><option value="yunus">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</option><option value="hawqala">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ</option></select></div><div class="tasbeeh-goals"><button class="goal-btn" data-goal="33">33</button><button class="goal-btn" data-goal="100">100</button><button class="goal-btn" data-goal="0">مفتوح</button></div><div id="tasbeehSelected" class="tasbeeh-selected" aria-live="polite">سبحان الله</div><div id="tasbeehFrame" class="tasbeeh-card" role="button" tabindex="0" aria-label="زيادة عداد التسبيح"><div class="goal-status" id="tasbeehGoalStatus"></div><div id="tasbeehLongText" class="tasbeeh-long-text" hidden></div><div class="num" id="tasbeehNumber">0</div><div class="tap-hint">اضغط للتسبيح</div></div><div class="tasbeeh-actions"><button class="action-btn" id="resetTasbeeh">إعادة ضبط</button></div></section><h2 id="sectionTitle">أذكار الصباح</h2><div class="progress-wrap"><div id="progress"></div></div><div class="progress-label" id="progressLabel"></div><div id="azkar"></div></main><footer>صدقة جارية - نسألكم الدعاء 🤍</footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 'use strict';
 const z=(name,text,count=1,source='')=>({name,text,count,source});

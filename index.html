@@ -296,6 +296,36 @@ body.reading-mode .card-head .repeat{display:none!important}
 body.reading-mode .reading-controls{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important;margin:18px auto 0!important}
 body.reading-mode .card .counter{margin:0!important}
 body.reading-mode .reading-controls .reading-reset{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:8px 16px!important;border-radius:12px!important;background:var(--num-bg)!important;border:1px solid var(--badge-border)!important;color:var(--accent)!important;font:700 15px Tajawal,sans-serif!important}
+
+/* إعادة تنسيق كارت البحث وأدوات القراءة وحجم الخط */
+#azkarTools{
+ display:grid!important;
+ grid-template-columns:auto minmax(180px,1fr) auto repeat(3,48px) auto;
+ align-items:center!important;
+ gap:10px!important;
+ padding:16px!important;
+ border:1px solid var(--badge-border)!important;
+ border-radius:16px!important;
+ background:var(--card)!important;
+ box-shadow:0 4px 16px #0000000d!important;
+}
+#azkarTools>label[for="searchAzkar"]{margin:0 4px!important;white-space:nowrap}
+#azkarTools #searchAzkar{width:100%;min-width:0;min-height:46px;box-sizing:border-box}
+#azkarTools .search-all-label{min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);justify-content:center}
+#azkarTools button{width:48px;min-width:48px!important;height:46px;min-height:46px!important;margin:0;padding:6px!important;border-radius:11px!important}
+#azkarTools #fontPlus,#azkarTools #fontReset,#azkarTools #fontMinus{font-size:17px!important;font-weight:800!important}
+#azkarTools .reading-toggle{width:auto;min-width:132px!important;padding:8px 13px!important;background:var(--primary)!important;color:#fff!important;border:1px solid var(--primary)!important;white-space:nowrap}
+#azkarTools button:focus-visible,#azkarTools #searchAzkar:focus-visible{outline:3px solid #2563eb55;outline-offset:2px}
+@media(max-width:700px){
+ #azkarTools{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px!important;padding:13px!important}
+ #azkarTools>label[for="searchAzkar"],#azkarTools #searchAzkar,#azkarTools .search-all-label,#azkarTools .reading-toggle{grid-column:1/-1;width:100%;box-sizing:border-box}
+ #azkarTools>label[for="searchAzkar"]{margin:0!important}
+ #azkarTools #searchAzkar{min-height:48px}
+ #azkarTools .search-all-label{justify-content:flex-start;padding:8px 11px}
+ #azkarTools #fontPlus,#azkarTools #fontReset,#azkarTools #fontMinus{width:100%;min-width:0!important}
+ #azkarTools .reading-toggle{min-height:46px!important}
+}
+
 </style></head><body><div class="brand-bar">أذكار &nbsp; | &nbsp; <span dir="ltr">Azkar</span></div><header><button id="themeBtn" type="button" aria-label="تبديل الوضع الليلي">🌙</button><h1>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h1><p class="top-ayah">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</p></header><main class="container"><section class="prayer-box"><div class="prayer-title">🕌 مواقيت الصلاة اليوم</div><div id="prayerDate" class="prayer-date"></div><div id="nextPrayer" class="next-prayer">جاري التحميل...</div><div id="prayerGrid" class="prayer-grid">جاري التحميل...</div><small>الزقازيق، الشرقية، مصر | مواقيت الهيئة المصرية العامة للمساحة عبر Mihrab Methods</small></section><div class="ayah-box" id="ayahBox"></div><nav class="tabs" aria-label="أقسام الأذكار"><button id="morningBtn" onclick="showAzkar('morning')">☀️ صباح</button><button id="eveningBtn" onclick="showAzkar('evening')">🌙 مساء</button><button id="sleepBtn" onclick="showAzkar('sleep')">😴 نوم</button><button id="wakeBtn" onclick="showAzkar('wake')">🌅 استيقاظ</button><button id="afterPrayerBtn" onclick="showAzkar('afterPrayer')">🕌 بعد الصلاة</button><button id="miscBtn" onclick="showAzkar('misc')">✨ متنوعة</button><button id="favoritesBtn" onclick="showAzkar('favorites')">⭐ المفضلة</button><button id="tasbeehBtn" onclick="showTasbeeh()">📿 المسبحة</button></nav><div id="azkarTools" class="tools"><label for="searchAzkar">بحث</label><input id="searchAzkar" type="search" placeholder="ابحث عن ذكر أو كلمة..."><label class="search-all-label" for="searchAllAzkar"><input id="searchAllAzkar" type="checkbox"> بحث شامل</label><button id="fontPlus" type="button" aria-label="تكبير الخط">A+</button><button id="fontReset" type="button" aria-label="إرجاع حجم الخط الأصلي" title="الحجم الأصلي">A</button><button id="fontMinus" type="button" aria-label="تصغير الخط">A−</button></div><section id="tasbeehPanel" hidden><div class="tasbeeh-title">📿 المسبحة الإلكترونية</div><div class="tools"><label for="tasbeehKind">نوع الذكر</label><select id="tasbeehKind"><option value="subhan">سبحان الله</option><option value="hamd">الحمد لله</option><option value="akbar">الله أكبر</option><option value="istighfar">أستغفر الله</option><option value="salat">الصلاة على النبي ﷺ</option><option value="salatibrahim">الصلاة على النبي ﷺ - الصلاة الإبراهيمية</option><option value="subhanhamd">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</option><option value="yunus">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</option><option value="hawqala">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ</option></select></div><div class="tasbeeh-goals"><button class="goal-btn" data-goal="33">33</button><button class="goal-btn" data-goal="100">100</button><button class="goal-btn" data-goal="0">مفتوح</button></div><div id="tasbeehSelected" class="tasbeeh-selected" aria-live="polite">سبحان الله</div><div id="tasbeehFrame" class="tasbeeh-card" role="button" tabindex="0" aria-label="زيادة عداد التسبيح"><div class="goal-status" id="tasbeehGoalStatus"></div><div id="tasbeehLongText" class="tasbeeh-long-text" hidden></div><div class="num" id="tasbeehNumber">0</div><div class="tap-hint">اضغط للتسبيح</div></div><div class="tasbeeh-actions"><button class="action-btn" id="resetTasbeeh">إعادة ضبط</button></div></section><h2 id="sectionTitle">أذكار الصباح</h2><div class="progress-wrap"><div id="progress"></div></div><div class="progress-label" id="progressLabel"></div><div id="azkar"></div></main><footer>صدقة جارية - نسألكم الدعاء 🤍</footer><div class="toast" id="toast" role="status" aria-live="polite"></div><script>
 'use strict';
 const z=(name,text,count=1,source='')=>({name,text,count,source});

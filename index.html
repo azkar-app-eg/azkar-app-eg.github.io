@@ -840,31 +840,35 @@ body.dark .hadith-title{color:#e8c66b}
 }
 
 
-/* اختيار الوضع الفاتح والليلي بشكل واضح */
+/* أزرار اختيار المظهر بتصميم متناسق مع هوية الموقع */
 .theme-switch{
- position:absolute;top:15px;left:15px;right:15px;z-index:2;
- display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0;
- border:0;border-radius:0;background:transparent;box-shadow:none;
- backdrop-filter:none;direction:rtl;
+ position:absolute;top:15px;left:18px;right:18px;z-index:2;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;direction:rtl;pointer-events:none;
 }
 .theme-switch button{
- display:flex;align-items:center;justify-content:center;gap:6px;
- min-width:76px;min-height:38px;padding:7px 11px;
- border:1px solid transparent;border-radius:999px;
- background:transparent;color:#fff;
- font:700 13px Tajawal,sans-serif;cursor:pointer;
- transition:background .2s,transform .2s,box-shadow .2s;
+ pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-width:104px;min-height:42px;padding:8px 15px;
+ border:1px solid #ffffff55;border-radius:13px;
+ background:linear-gradient(145deg,#ffffff20,#ffffff0d);
+ color:#fff;font:700 14px Tajawal,sans-serif;cursor:pointer;
+ box-shadow:0 4px 12px #071a3520,inset 0 1px 0 #ffffff20;
+ backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+ transition:background .2s,border-color .2s,transform .2s,box-shadow .2s,color .2s;
 }
-.theme-switch button span:first-child{font-size:16px;line-height:1}
+.theme-switch button span:first-child{font-size:17px;line-height:1}
+.theme-switch button:hover{transform:translateY(-2px);border-color:#ffffffa8;background:#ffffff30;box-shadow:0 6px 15px #071a3530}
 .theme-switch button.active{
- background:#fff;color:#173b63;border-color:#fff;
- box-shadow:0 2px 8px #0002;
+ color:#173b63;background:linear-gradient(135deg,#fff,#eaf2ff);
+ border-color:#fff;box-shadow:0 4px 13px #071a3540,inset 0 1px 0 #fff;
 }
-.theme-switch button:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+.theme-switch button.active span:first-child{filter:drop-shadow(0 1px 1px #0002)}
+.theme-switch button:active{transform:translateY(0) scale(.97)}
+.theme-switch button:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
 @media(max-width:550px){
- .theme-switch{top:10px;left:10px;right:10px;gap:2px;padding:0}
- .theme-switch button{min-width:62px;min-height:35px;padding:6px 8px;font-size:12px;gap:4px}
- .theme-switch button span:first-child{font-size:14px}
+ .theme-switch{top:10px;left:11px;right:11px;gap:8px}
+ .theme-switch button{min-width:88px;min-height:37px;padding:6px 11px;font-size:12px;gap:6px;border-radius:11px}
+ .theme-switch button span:first-child{font-size:15px}
  header{padding-top:62px}
 }
 

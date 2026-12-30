@@ -860,6 +860,31 @@ body.dark .hadith-title{color:#e8c66b}
  transition:background .2s,border-color .2s,transform .2s,box-shadow .2s,color .2s;
 }
 .theme-switch button span:first-child{font-size:17px;line-height:1}
+/* وضوح وتمييز اسمي الوضعين في المظهر الفاتح والليلي */
+.theme-switch button span:last-child{
+ font-size:15px;font-weight:800;letter-spacing:.2px;
+ text-shadow:0 1px 1px #00000012;
+}
+body:not(.dark) .theme-switch button{
+ color:#24466f;background:linear-gradient(145deg,#fff,#edf4ff);
+ border-color:#b8cbea;
+ box-shadow:0 3px 10px #1e3a8a12,inset 0 1px 0 #fff;
+}
+body:not(.dark) .theme-switch button.active{
+ color:#fff;background:linear-gradient(135deg,#1e3a8a,#2563eb);
+ border-color:#2563eb;box-shadow:0 5px 13px #1e3a8a35;
+}
+body:not(.dark) .theme-switch button:not(.active):hover{
+ color:#173b63;background:#dbeafe;border-color:#60a5fa;
+}
+body.dark .theme-switch button:not(.active){
+ color:#e6f0ff;background:linear-gradient(145deg,#263b5b,#172943);
+ border-color:#49658b;
+}
+body.dark .theme-switch button.active{
+ color:#173b63;
+}
+
 .theme-switch button:hover{transform:translateY(-2px);border-color:#ffffffa8;background:#ffffff30;box-shadow:0 6px 15px #071a3530}
 .theme-switch button.active{
  color:#173b63;background:linear-gradient(135deg,#fff,#eaf2ff);

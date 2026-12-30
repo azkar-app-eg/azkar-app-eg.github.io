@@ -1,4 +1,4 @@
-const CACHE_NAME = "azkar-offline-v5";
+const CACHE_NAME = "azkar-offline-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -37,8 +37,20 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.href.includes("mihrab-api")) return;
 
+  if (request.mode === "navigate") {
+    event.respondWith(
+      caches.match(request).then(async (cached) => {
+        if (cached) return cached;
+        const home = await caches.match("./index.html");
+        if (home) return home;
+        return fetch(request);
+      })
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(request, { cache: request.mode === "navigate" ? "no-cache" : "default" })
+    fetch(request)
       .then((response) => {
         if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
@@ -48,12 +60,7 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(async () => {
         const cached = await caches.match(request);
-        if (cached) return cached;
-        if (request.mode === "navigate") {
-          const home = await caches.match("./index.html");
-          if (home) return home;
-        }
-        return Response.error();
+        return cached || Response.error();
       })
   );
 });

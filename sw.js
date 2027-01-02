@@ -1,4 +1,4 @@
-const CACHE_NAME = "azkar-offline-v6";
+const CACHE_NAME = "azkar-offline-v7";
 const ASSETS = [
   "./",
   "./index.html",
@@ -39,12 +39,20 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request).then(async (cached) => {
-        if (cached) return cached;
-        const home = await caches.match("./index.html");
-        if (home) return home;
-        return fetch(request);
-      })
+      fetch(request, { cache: "no-store" })
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          const home = await caches.match("./index.html");
+          return home || Response.error();
+        })
     );
     return;
   }
